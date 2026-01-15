@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:: Registeration Page ::</title>
+</head>
+<body>
+    <div>
+        <h1>This is registration page</h1>
+        <p>
+            Register there and get into the login page
+        </p>
+    </div>
+
+    <div>
+        <form action="{% url 'regpost' %}" method="post">
+            {% csrf_token %}
+            {% for fields in Reg_form %}
+                <div>
+                    {{fields.label_tag}}
+                    {{fields}}
+
+                    {% for error in fields.errors %}
+                        <div style="color: red;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <input type="submit" value="Register">
+
+        </form>
+    </div>
+
+    <div>
+        <small><em>Ps. This is done with Django to build authentication system</em></small> <br>
+        <p>Already have an account? <a href="{% url 'login-post' %}">Login here</a></p>
+    </div>
+
+</body>
+</html>

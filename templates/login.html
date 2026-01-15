@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:: Login Page ::</title>
+</head>
+<body>
+    <div>
+        <h1>This is login page</h1>
+        <p>
+            Login there and get into the home page
+        </p>
+        <small>If you have don't have an account go to the signup page</small> 
+        <a href="{% url 'regpost' %}">Sign Up</a>
+    </div>
+
+    <div>
+        <form action="{% url 'login-post' %}" method="post">
+            {% csrf_token %}
+            {% for fields in login_form %}
+                 <div>
+                    {{fields.label_tag}}
+                    {{fields}}
+
+                    {% for error in fields.errors %}
+                        <div style="color: red;">{{ error }}</div>
+                    {% endfor %}
+                 </div>
+            {% endfor %}
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</body>
+</html>
